@@ -1,7 +1,7 @@
 # Product Research — Initial Verified Candidates
 
 Research date: 2026-12-02
-These four researched candidates are imported into the local demo catalog by the repeatable management command. No product images are approved for reuse, so image slots intentionally remain placeholders. Prices are official US-market reference/list prices observed during research, not live synchronized prices. Availability is explicitly marked unverified.
+These four researched candidates are imported into the local demo catalog by the repeatable management command. Local demo image assets are wired to the four products. Their reuse rights have not been independently cleared; do not treat the assets as approved for commercial redistribution. Prices are official US-market reference/list prices observed during research, not live synchronized prices. Availability is explicitly marked unverified.
 
 ## Apple MacBook Air M5 — 13-inch
 - Reference starting price: USD 1,099 (US)
@@ -38,7 +38,7 @@ These four researched candidates are imported into the local demo catalog by the
 
 
 ## Import into a new environment
-Run migrations, then execute python manage.py import_researched_candidates. The command upserts the four records, stores a checked-at timestamp and price snapshot, and keeps stock status as unknown. Do not treat this import as a stock feed or live price integration.
+Run migrations, then execute python manage.py import_researched_candidates. The command upserts the four records, stores a checked-at timestamp and price snapshot, attaches the corresponding local demo image, and keeps stock status as unknown. Do not treat this import as a stock feed or live price integration.
 
 
 ## Additional candidates — checked 2026-12-03

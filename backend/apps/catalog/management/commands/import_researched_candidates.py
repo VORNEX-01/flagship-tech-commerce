@@ -1,8 +1,11 @@
 from decimal import Decimal
+
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
-from apps.catalog.models import Brand, Category, Product, PriceSnapshot
+
+from apps.catalog.models import Brand, Category, Product, ProductImage, PriceSnapshot
+
 
 CANDIDATES = [
     {
@@ -13,6 +16,7 @@ CANDIDATES = [
         "specifications": {"Chip": "Apple M5", "Display": "13.6-inch", "Memory": "16GB", "Storage": "512GB", "Wireless": "Wi-Fi 7"},
         "price": "1099.00", "currency": "USD", "price_basis": "manufacturer_list",
         "source_url": "https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-macbook-air-with-m5/",
+        "image": "/products/macbook-air-m5.png", "alt": "Apple MacBook Air M5 laptop",
     },
     {
         "brand": "Apple", "category": "Mobile", "name": "iPhone 17 (256GB, unlocked)",
@@ -22,6 +26,7 @@ CANDIDATES = [
         "specifications": {"Display": "6.3-inch OLED", "Chip": "A19", "Storage": "256GB", "Main camera": "48MP dual camera", "Water resistance": "IP68"},
         "price": "929.00", "currency": "USD", "price_basis": "retailer_observed",
         "source_url": "https://www.apple.com/shop/buy-iphone/iphone-17",
+        "image": "/products/iphone-17.png", "alt": "Apple iPhone 17 smartphone",
     },
     {
         "brand": "Apple", "category": "Audio", "name": "AirPods Pro 3",
@@ -31,6 +36,7 @@ CANDIDATES = [
         "specifications": {"Chip": "Apple H2", "Water and dust resistance": "IP57", "Bluetooth": "5.3", "Listening time with ANC": "Up to 8 hours"},
         "price": "249.00", "currency": "USD", "price_basis": "manufacturer_list",
         "source_url": "https://www.apple.com/shop/buy-airpods/airpods-pro-3",
+        "image": "/products/airpods-pro-3.png", "alt": "Apple AirPods Pro 3 wireless earbuds",
     },
     {
         "brand": "Garmin", "category": "Wearables", "name": "Venu 4 (41 mm)",
@@ -40,18 +46,23 @@ CANDIDATES = [
         "specifications": {"Case size": "41 mm", "Display": "AMOLED", "GPS": "Multi-band GPS", "Health": "ECG app", "Additional feature": "LED flashlight"},
         "price": "549.99", "currency": "USD", "price_basis": "manufacturer_list",
         "source_url": "https://www.garmin.com/en-US/newsroom/press-release/wearables-health/take-steps-towards-a-healthier-lifestyle-with-the-venu-4-from-garmin/",
+        "image": "/products/garmin-venu-4-41.jpg", "alt": "Garmin Venu 4 41 mm smartwatch",
     },
 ]
 
+
 class Command(BaseCommand):
-    help = "Import researched product candidates with explicit reference-price and unverified-stock labels."
+    help = "Import researched product candidates with reference prices, local demo images, and unverified-stock labels."
 
     @transaction.atomic
     def handle(self, *args, **options):
         checked_at = timezone.now()
         created_count = updated_count = 0
         for item in CANDIDATES:
-            brand, _ = Brand.objects.get_or_create(name=item["brand"], defaults={"website": "https://www.apple.com/" if item["brand"] == "Apple" else "https://www.garmin.com/"})
+            brand, _ = Brand.objects.get_or_create(
+                name=item["brand"],
+                defaults={"website": "https://www.apple.com/" if item["brand"] == "Apple" else "https://www.garmin.com/"},
+            )
             category, _ = Category.objects.get_or_create(name=item["category"])
             defaults = {
                 "brand": brand, "category": category, "model_number": item["model_number"],
@@ -69,7 +80,16 @@ class Command(BaseCommand):
                 created_count += 1
             else:
                 updated_count += 1
+            ProductImage.objects.update_or_create(
+                product=product, image_url=item["image"],
+                defaults={"alt_text": item["alt"], "is_primary": True, "sort_order": 0},
+            )
             latest = product.price_history.first()
             if not latest or latest.amount != product.price or latest.currency != product.currency:
-                PriceSnapshot.objects.create(product=product, amount=product.price, currency=product.currency, source_url=product.source_url, checked_at=checked_at)
-        self.stdout.write(self.style.SUCCESS(f"Catalog candidates imported: {created_count} created, {updated_count} updated. Images intentionally pending; stock marked unknown."))
+                PriceSnapshot.objects.create(
+                    product=product, amount=product.price, currency=product.currency,
+                    source_url=product.source_url, checked_at=checked_at,
+                )
+        self.stdout.write(self.style.SUCCESS(
+            f"Catalog candidates imported: {created_count} created, {updated_count} updated; primary local image records saved; stock marked unknown."
+        ))
