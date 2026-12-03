@@ -1,0 +1,65 @@
+/* Precision pass: compact navigation, viewport-fitted hero, stronger typography */
+.header-wrap{background:var(--paper)!important;box-shadow:none!important}
+.header{height:78px!important;padding:0 5.2%!important;gap:0!important}
+.header.is-scrolled{height:68px!important;padding-inline:5.2%!important}
+.wordmark>span{font-size:35px!important;letter-spacing:-2.7px!important}
+.header.is-scrolled .wordmark>span{font-size:31px!important}
+.wordmark small{font-size:7px!important;letter-spacing:1.55px!important}
+.main-nav{gap:clamp(22px,3vw,48px)!important;margin-left:4%!important}
+.main-nav a{font-size:11px!important;letter-spacing:1.2px!important}
+.header-actions{gap:13px!important}
+.icon-button{width:40px!important;height:40px!important}
+.account-button,.bag-button{font-size:11px!important;letter-spacing:1px!important}
+.announcement{height:38px!important;font-size:9px!important;letter-spacing:1.35px!important}
+.demo-store-ribbon{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:14px!important;white-space:normal!important;min-height:38px!important;padding:8px 18px!important;font-size:9px!important;letter-spacing:1.1px!important}
+.demo-store-ribbon b{flex:0 0 auto!important;color:#c8f477!important}
+.demo-store-ribbon span{display:inline-block!important}
+.hero-stage{height:calc(100svh - 154px)!important;min-height:570px!important;max-height:900px!important;overflow:hidden!important}
+.hero-slide{background-position:center 48%!important;will-change:opacity,transform}
+.hero-content{left:8%!important;top:46%!important;max-width:min(760px,61vw)!important;transform:translateY(-50%)!important}
+.hero-content h1{font-size:clamp(68px,7.1vw,116px)!important;line-height:.91!important;letter-spacing:-.085em!important;margin:25px 0 20px!important}
+.hero-content h1 i{letter-spacing:-.07em!important}
+.hero-kicker{font-size:10px!important;letter-spacing:2.2px!important}
+.hero-content>p{font-size:15px!important;line-height:1.65!important;max-width:510px!important;margin-bottom:25px!important}
+.hero-actions{gap:25px!important}
+.primary-button{min-height:54px!important;padding:16px 22px!important;font-size:11px!important;letter-spacing:1.2px!important}
+.hero-secondary{font-size:10px!important;letter-spacing:1.2px!important}
+.hero-aside{right:7.8%!important;top:45%!important;width:205px!important;padding:18px!important}
+.hero-aside>strong{font-size:72px!important;margin:17px 0 8px!important}
+.hero-aside>p{font-size:15px!important;margin-bottom:16px!important}
+.hero-bottom{left:5.2%!important;right:5.2%!important;bottom:27px!important;padding-top:12px!important}
+.hero-slide-tag,.hero-slide-note{font-size:10px!important}
+.hero-controls{gap:12px!important}
+.hero-controls button{width:38px!important;height:38px!important}
+.hero-vertical{font-size:7px!important;right:1.6%!important}
+.hero-progress{height:2px!important}
+.footer{padding-bottom:18px!important}
+.footer-bottom{font-size:9px!important;letter-spacing:1px!important}
+.made-by-vornex{display:flex;justify-content:center;gap:7px;padding-top:20px;margin-top:22px;border-top:1px solid #ffffff20;color:#89928f;font-size:9px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+.made-by-vornex strong{color:#b7f34a;letter-spacing:2.3px}
+.back-top{display:inline-flex;align-items:center;gap:9px}
+@media(min-width:1500px){.hero-content{left:8.5%!important;max-width:850px!important}.hero-content h1{font-size:clamp(100px,7vw,132px)!important}}
+@media(max-width:1100px){.header{padding-inline:3.5%!important}.header.is-scrolled{padding-inline:3.5%!important}.main-nav{gap:18px!important;margin-left:2%!important}.header-actions{gap:7px!important}.hero-content{left:6.5%!important;max-width:62vw!important}.hero-content h1{font-size:clamp(64px,7.8vw,96px)!important}.hero-aside{right:5%!important;width:175px!important}}
+@media(max-width:700px){
+ .announcement{height:32px!important;font-size:7px!important;letter-spacing:.7px!important}
+ .header,.header.is-scrolled{height:66px!important;padding:0 4%!important}
+ .wordmark>span{font-size:29px!important}.header.is-scrolled .wordmark>span{font-size:27px!important}
+ .wordmark small{font-size:6px!important;letter-spacing:1px!important}
+ .header-actions{gap:4px!important}.icon-button{width:36px!important;height:36px!important}
+ .main-nav{top:66px!important;padding:23px 6%!important;gap:19px!important}.main-nav a{font-size:12px!important}
+ .demo-store-ribbon{min-height:42px!important;padding:7px 12px!important;font-size:8px!important;line-height:1.5!important;letter-spacing:.6px!important;gap:7px!important;flex-wrap:wrap!important}
+ .hero-stage{height:calc(100svh - 140px)!important;min-height:590px!important;max-height:none!important}
+ .hero-slide{background-position:58% center!important}
+ .hero-content{left:6%!important;right:6%!important;top:43%!important;max-width:none!important}
+ .hero-kicker{font-size:8px!important;letter-spacing:1.5px!important}
+ .hero-content h1{font-size:clamp(58px,12.5vw,82px)!important;line-height:.94!important;margin:23px 0 18px!important}
+ .hero-content>p{font-size:12px!important;line-height:1.65!important;max-width:90%!important;margin-bottom:21px!important}
+ .primary-button{min-height:48px!important;padding:14px 16px!important;font-size:9px!important}
+ .hero-secondary{font-size:8px!important}.hero-aside,.hero-vertical{display:none!important}
+ .hero-bottom{left:5%!important;right:5%!important;bottom:23px!important;grid-template-columns:1fr auto!important}
+ .hero-slide-note{display:none!important}.hero-controls{gap:9px!important}.hero-controls button{width:34px!important;height:34px!important}
+ .footer-top{gap:20px!important;flex-wrap:wrap!important}.footer-bottom{gap:9px 16px!important}
+ .made-by-vornex{font-size:8px;padding-top:17px;margin-top:17px}
+}
+@media(max-height:760px) and (min-width:701px){.hero-stage{height:calc(100svh - 154px)!important;min-height:0!important}.hero-content{top:44%!important}.hero-content h1{font-size:clamp(58px,6.6vw,92px)!important;margin:17px 0 14px!important}.hero-content>p{font-size:13px!important;margin-bottom:17px!important}.hero-aside{top:43%!important;width:165px!important;padding:14px!important}.hero-aside>strong{font-size:60px!important;margin:10px 0!important}}
+@media(prefers-reduced-motion:reduce){.hero-slide,.header,.wordmark>span{transition:none!important}}

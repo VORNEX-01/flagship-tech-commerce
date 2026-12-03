@@ -1,23 +1,8 @@
-from django.contrib.auth import get_user_model, password_validation
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from .models import UserProfile
 
 User = get_user_model()
-
-class RegisterSerializer(serializers.ModelSerializer):
-    password = serializers.CharField(write_only=True, trim_whitespace=False, validators=[])
-    class Meta:
-        model = User
-        fields = ("id", "username", "email", "password", "first_name", "last_name")
-        read_only_fields = ("id",)
-    def validate_password(self, value):
-        password_validation.validate_password(value)
-        return value
-    def create(self, validated_data):
-        password = validated_data.pop("password")
-        user = User.objects.create_user(password=password, **validated_data)
-        UserProfile.objects.create(user=user, role=UserProfile.Role.CUSTOMER)
-        return user
 
 class UserSerializer(serializers.ModelSerializer):
     role = serializers.SerializerMethodField()

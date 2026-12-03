@@ -24,29 +24,13 @@ paths:
       operationId: v1_auth_register_create
       tags:
       - v1
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Register'
-          application/x-www-form-urlencoded:
-            schema:
-              $ref: '#/components/schemas/Register'
-          multipart/form-data:
-            schema:
-              $ref: '#/components/schemas/Register'
-        required: true
       security:
       - jwtAuth: []
       - cookieAuth: []
       - {}
       responses:
-        '201':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Register'
-          description: ''
+        '403':
+          description: Registration is disabled for this demo storefront.
   /api/v1/auth/token/:
     post:
       operationId: v1_auth_token_create
@@ -776,39 +760,6 @@ components:
       - sku
       - source_checked_at
       - source_url
-    Register:
-      type: object
-      properties:
-        id:
-          type: integer
-          readOnly: true
-        username:
-          type: string
-          description: Required. 150 characters or fewer. Letters, digits and @/./+/-/_
-            only.
-          pattern: ^[\w.@+-]+$
-          maxLength: 150
-        email:
-          title: Email address
-          oneOf:
-          - type: string
-            format: email
-            maxLength: 254
-          - type: string
-            maxLength: 0
-        password:
-          type: string
-          writeOnly: true
-        first_name:
-          type: string
-          maxLength: 150
-        last_name:
-          type: string
-          maxLength: 150
-      required:
-      - id
-      - password
-      - username
     StatusEnum:
       enum:
       - demo_placed

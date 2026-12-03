@@ -39,3 +39,15 @@ These four researched candidates are imported into the local demo catalog by the
 
 ## Import into a new environment
 Run migrations, then execute python manage.py import_researched_candidates. The command upserts the four records, stores a checked-at timestamp and price snapshot, and keeps stock status as unknown. Do not treat this import as a stock feed or live price integration.
+
+
+## Additional candidates — checked 2026-12-03
+
+| Product | Demo reference price | Source | Data note |
+| --- | ---: | --- | --- |
+| Sony WH-1000XM6 | EUR 359.00 | https://www.sony.nl/store/ | Sony Netherlands listing observed at EUR 359; price can change by finish/promotions. |
+| Samsung Galaxy S26 Ultra 256GB unlocked | USD 1,399.99 MSRP | https://www.samsung.com/us/smartphones/galaxy-s26-ultra/buy/galaxy-s26-ultra-256gb-unlocked-sku-sm-s948ulbaxaa/ | Samsung US showed promotional pricing separately; the demo stores regular reference MSRP, not the temporary offer. |
+| Apple iPad Air 11-inch M4 128GB Wi-Fi | USD 599.00 | https://www.apple.com/newsroom/2026/03/apple-introduces-the-new-ipad-air-powered-by-m4/ | Apple launch reference price for the 11-inch Wi-Fi model. |
+| DJI Osmo Pocket 4 Standard Combo | EUR 499.00 | https://app-store.dji.com/nl/product/osmo-pocket-4 | DJI Netherlands listing, VAT included; combo contents are source-defined. |
+
+These are reference snapshots, not live price feeds. Verify current price, tax, shipping, regional compatibility and availability before any real commercial offer. Product photography reuse rights remain unverified.

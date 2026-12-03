@@ -1,6 +1,7 @@
 from pathlib import Path
 import environ
 from datetime import timedelta
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 env = environ.Env(DJANGO_DEBUG=(bool, True))
@@ -53,6 +54,16 @@ REST_FRAMEWORK = {
 SIMPLE_JWT = {"ACCESS_TOKEN_LIFETIME": timedelta(minutes=15), "REFRESH_TOKEN_LIFETIME": timedelta(days=7), "AUTH_HEADER_TYPES": ("Bearer",)}
 SPECTACULAR_SETTINGS = {"TITLE": "Flagship Commerce API", "DESCRIPTION": "Versioned API for the international technology storefront.", "VERSION": "1.0.0", "SERVE_INCLUDE_SCHEMA": False}
 if not DEBUG:
+    if SECRET_KEY == "dev-only-insecure-key-change-before-deploy" or len(SECRET_KEY) < 50:
+        raise ImproperlyConfigured("Set a unique DJANGO_SECRET_KEY of at least 50 characters in production.")
+    if not ALLOWED_HOSTS or any(host in {"localhost", "127.0.0.1"} for host in ALLOWED_HOSTS):
+        raise ImproperlyConfigured("Set production DJANGO_ALLOWED_HOSTS to the exact public API hostnames.")
+    if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
+        raise ImproperlyConfigured("Production requires PostgreSQL; configure DATABASE_URL.")
+    if not CORS_ALLOWED_ORIGINS or any(origin.startswith("http://") for origin in CORS_ALLOWED_ORIGINS):
+        raise ImproperlyConfigured("Production CORS_ALLOWED_ORIGINS must contain only HTTPS storefront origins.")
+    if not CSRF_TRUSTED_ORIGINS or any(origin.startswith("http://") for origin in CSRF_TRUSTED_ORIGINS):
+        raise ImproperlyConfigured("Production CSRF_TRUSTED_ORIGINS must contain only HTTPS origins.")
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True

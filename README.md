@@ -1,76 +1,82 @@
-# Flagship Commerce
+# KÆZØN — Technology, Considered
 
-Premium international technology storefront — full-stack demonstration project.
+A premium, English-only consumer technology storefront built as a full-stack portfolio demonstration by VORNEX.
 
-## Stack
-- Frontend: React, TypeScript, Vite, Tailwind CSS v4
+DEMO BOUNDARY: registration is closed. Sign-in, cart and checkout use a demo customer account. Checkout creates a simulated order only; no payment gateway, fulfilment or live inventory is connected.
+
+## Technology
+- Frontend: React 19, TypeScript, Vite, React Router
 - Backend: Django, Django REST Framework, SimpleJWT
-- Database: SQLite locally; PostgreSQL for deployment
-- API documentation: OpenAPI + Swagger UI
+- Data: SQLite locally; PostgreSQL-ready configuration
+- API docs: OpenAPI and Swagger UI
+- Hosting target: Cloudflare Pages and EthioDeploy
 
 ## Local development
 
-### Backend (Windows PowerShell)
-```powershell
-cd backend
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-python manage.py migrate
-python manage.py runserver
-```
+Backend (Windows PowerShell):
+    cd backend
+    py -3.12 -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    Copy-Item .env.example .env
+    python manage.py migrate
+    python manage.py import_researched_candidates
+    python manage.py import_expanded_catalog
+    python manage.py runserver 127.0.0.1:8000
 
-The backend defaults to SQLite for local development. Update `backend/.env` for custom settings. Never commit `.env`.
+Frontend:
+    cd frontend
+    npm install
+    Copy-Item .env.example .env
+    npm run dev -- --host 127.0.0.1
 
-### Frontend
-```powershell
-cd frontend
-npm install
-Copy-Item .env.example .env
-npm run dev
-```
+Set VITE_API_BASE_URL to the versioned API root. The local default is http://127.0.0.1:8000/api/v1.
 
-Set `VITE_API_BASE_URL` to the versioned API root. The default local URL is `http://127.0.0.1:8000/api/v1`.
+## Storefront capabilities
+- Editorial landing page with responsive navigation, hero slideshow, category discovery and search.
+- API-backed product catalog with category filtering, search, price/name sorting, loading/error/empty states and responsive cards.
+- Product detail pages with image gallery/fallback, reference price, availability disclosure, source/check date, specifications and related products.
+- Customer demo sign-in, session-scoped JWT handling and token refresh.
+- Authenticated cart with quantity controls, removal, mixed-currency checkout guard and multi-currency subtotal display.
+- Demo checkout and customer-only order history.
+- English-only storefront.
+- Focus styling, reduced-motion support and image loading/failure states.
 
-## API endpoints
-- `GET /api/v1/health/` — service and database health
-- `POST /api/v1/auth/register/` — customer registration; returns JWT pair
-- `POST /api/v1/auth/token/` — obtain JWT pair using username/password
-- `POST /api/v1/auth/token/refresh/` — refresh access token
-- `GET /api/v1/auth/me/` — authenticated user profile and effective role
-- `GET /api/v1/brands/` — active brands
-- `GET /api/v1/categories/` — active categories
-- `GET /api/v1/products/` — paginated product catalog
-- `GET /api/v1/products/{slug}/` — product details
-- `GET /api/v1/cart/` — authenticated customer cart
-- `POST /api/v1/cart/` — add a product to the authenticated cart
-- `PATCH/DELETE /api/v1/cart/items/{id}/` — update or remove an owned cart item
-- `POST /api/v1/checkout/demo/` — create a demo-only order; never processes payment
-- `GET /api/v1/orders/` — authenticated customer order history
-- `GET /api/docs/` — Swagger UI
-- `GET /api/schema/` — OpenAPI schema
+## Catalog data and accuracy
+Eight products are seeded by two repeatable management commands. Each includes a source URL, checked timestamp, reference-price basis and availability status. Prices are snapshots/reference values, not live-synced prices. Inventory is unverified unless explicitly stated.
 
-Send authenticated requests with `Authorization: Bearer <access-token>`. Access tokens expire after 15 minutes; refresh tokens after 7 days. Registration always creates a Customer profile; clients cannot self-assign staff/admin roles. Staff privileges are controlled by trusted server-side Django admin operations.
+Product images are stored locally under frontend/public/products/. The right to reuse manufacturer/retailer photography in a public commercial storefront has NOT been cleared. Obtain licences or replace the images before commercial launch.
 
-Product listing supports DRF search plus category, brand, min_price, max_price and stock query filters.
+The candidate set includes Apple MacBook Air M5, iPhone 17, AirPods Pro 3, iPad Air M4, Garmin Venu 4, Sony WH-1000XM6, Samsung Galaxy S26 Ultra and DJI Osmo Pocket 4. See docs/product-research.md.
 
-## Product data integrity
-Every catalog product requires a source URL and checked-at timestamp. No product should be added with invented specifications, unverified prices, generated product imagery or unlicensed 3D assets. Demo inventory must be labelled as demo. Candidate research and the repeatable import command are documented in docs/product-research.md and backend/apps/catalog/management/commands/import_researched_candidates.py. Run python manage.py import_researched_candidates after migrations to populate a new environment.
+## API
+- GET /api/v1/health/
+- GET /api/v1/brands/ and /api/v1/categories/
+- GET /api/v1/products/ and /api/v1/products/{slug}/
+- POST /api/v1/auth/token/, POST /api/v1/auth/token/refresh/, GET /api/v1/auth/me/
+- POST /api/v1/auth/register/ (closed in storefront UI)
+- GET/POST/DELETE /api/v1/cart/
+- PATCH/DELETE /api/v1/cart/items/{id}/
+- POST /api/v1/checkout/demo/
+- GET /api/v1/orders/
+- GET /api/docs/ and /api/schema/
 
-## Current implementation boundary
-The frontend landing page, API-backed catalog, product detail route, customer authentication UI, session-scoped JWT handling, cart drawer, demo checkout and account/order-history drawer are implemented. The local demo catalog contains four researched products with source links, checked-at timestamps, reference-price basis and explicitly unverified availability. Product photography remains placeholder-only until image rights are cleared. English, Persian and Arabic storefront localization is implemented for the main interface; remaining product content and policy copy still need full translation. The admin interface currently uses Django Admin; a bespoke admin workspace, wishlist, addresses, coupons, inventory audit and 3D product viewers remain future scope.
+## Production checklist
+1. Create a private remote repository and configure its URL.
+2. Configure production environment variables and a strong secret key outside Git.
+3. Set DEBUG=False, exact ALLOWED_HOSTS, HTTPS origins, CORS and CSRF trusted origins.
+4. Configure PostgreSQL, persistent media/object storage, backups and monitoring.
+5. Set the production VITE_API_BASE_URL and verify CORS/CSRF against the final domain.
+6. Replace demo authentication/checkout with intended production workflows, or keep the demo boundary explicit.
+7. Clear image reuse rights, verify product prices/specifications and inventory, and confirm the brand/domain legally.
+8. Run production checks, end-to-end tests, accessibility/mobile QA and a final deployment smoke test.
 
+Never commit .env, database files, local media, access tokens or production secrets. The repository should remain private.
 
-## Documentation
-- Persian operator guide: docs/راهنمای-فارسی.md
-- Persian deployment checklist: docs/راهنمای-استقرار.md
-- Product source research: `docs/product-research.md`
-- Current project scope and status: `PROJECT_BRIEF.md`
-
-## Deployment targets
-- Frontend: Cloudflare Pages
-- Backend: EthioDeploy
-- Production database: PostgreSQL
-
-Keep the GitHub repository private. Configure production secrets and allowed origins in the deployment environment, not in source control.
+## Quality checks
+    cd frontend
+    npm run lint
+    npm run build
+    cd ..ackend
+    .\.venv\Scripts\python.exe manage.py check
+    .\.venv\Scripts\python.exe manage.py test apps.catalog apps.commerce apps.accounts

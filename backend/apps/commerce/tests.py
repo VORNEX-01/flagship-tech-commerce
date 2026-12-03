@@ -54,6 +54,20 @@ class DemoCommerceApiTests(TestCase):
         self.assertEqual(self.client.get("/api/v1/cart/").data["items"], [])
         self.assertEqual(self.client.get("/api/v1/orders/").data[0]["reference"], str(response.data["order"]["reference"]))
 
+    def test_demo_checkout_rejects_mixed_currency_cart_without_clearing_it(self):
+        self.client.post("/api/v1/cart/", {"product_slug": self.product.slug, "quantity": 1}, format="json")
+        euro_product = Product.objects.create(
+            name="Euro Demo Device", brand=self.product.brand, category=self.product.category,
+            sku="DEMO-EUR-001", price="50.00", currency="EUR",
+            stock_status=Product.StockStatus.DEMO,
+            source_url="https://example.test/euro-device", source_checked_at=timezone.now(),
+        )
+        self.client.post("/api/v1/cart/", {"product_slug": euro_product.slug, "quantity": 1}, format="json")
+        response = self.client.post("/api/v1/checkout/demo/", {}, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("one currency", response.data["detail"])
+        self.assertEqual(len(self.client.get("/api/v1/cart/").data["items"]), 2)
+
     def test_order_history_is_private_to_the_customer(self):
         self.client.post("/api/v1/cart/", {"product_slug": self.product.slug, "quantity": 1}, format="json")
         self.client.post("/api/v1/checkout/demo/", {}, format="json")

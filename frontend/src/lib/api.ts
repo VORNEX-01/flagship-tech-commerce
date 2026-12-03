@@ -64,15 +64,14 @@ async function request<T>(path: string, options: RequestInit = {}, signal?: Abor
 export function login(username: string, password: string) {
   return request<TokenPair>("/auth/token/", { method: "POST", body: JSON.stringify({ username, password }) }).then((tokens) => { saveTokens(tokens); return fetchCurrentUser() })
 }
-export function register(data: { username: string; email: string; password: string; first_name?: string; last_name?: string }) {
-  return request<TokenPair>("/auth/register/", { method: "POST", body: JSON.stringify(data) }).then((tokens) => { saveTokens(tokens); return tokens.user as Account })
-}
+
 export function logout() { clearTokens() }
 export function fetchCurrentUser() { return request<Account>("/auth/me/") }
-export function fetchProducts(signal?: AbortSignal, filters: { search?: string; category?: string } = {}) {
+export function fetchProducts(signal?: AbortSignal, filters: { search?: string; category?: string; ordering?: string } = {}) {
   const params = new URLSearchParams({ page_size: "24" })
   if (filters.search) params.set("search", filters.search)
   if (filters.category) params.set("category", filters.category.toLowerCase().replaceAll(" ", "-"))
+  if (filters.ordering) params.set("ordering", filters.ordering)
   return request<Paginated<Product>>("/products/?" + params.toString(), {}, signal)
 }
 export function fetchProduct(slug: string, signal?: AbortSignal) {

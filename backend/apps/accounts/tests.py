@@ -9,26 +9,23 @@ class AccountApiTests(TestCase):
     def setUp(self):
         self.client = APIClient()
 
-    def test_customer_can_register_and_get_profile(self):
+    def test_registration_is_disabled_for_demo_storefront(self):
         response = self.client.post("/api/v1/auth/register/", {
             "username": "sample_customer",
             "email": "customer@example.test",
             "password": "Safe-Unique-Password-9482!",
         }, format="json")
-        self.assertEqual(response.status_code, 201)
-        self.assertEqual(response.data["user"]["role"], UserProfile.Role.CUSTOMER)
-        self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {response.data['access']}")
-        profile = self.client.get("/api/v1/auth/me/")
-        self.assertEqual(profile.status_code, 200)
-        self.assertEqual(profile.data["username"], "sample_customer")
+        self.assertEqual(response.status_code, 403)
+        self.assertFalse(User.objects.filter(username="sample_customer").exists())
 
-    def test_registration_rejects_weak_password(self):
+    def test_registration_rejects_all_attempts_with_demo_message(self):
         response = self.client.post("/api/v1/auth/register/", {
-            "username": "weak_password_user",
-            "email": "weak@example.test",
+            "username": "blocked_signup",
+            "email": "blocked@example.test",
             "password": "123",
         }, format="json")
-        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.status_code, 403)
+        self.assertIn("disabled", response.data["detail"].lower())
 
     def test_login_returns_access_and_refresh_tokens(self):
         User.objects.create_user(username="login_user", password="Strong-Login-Password-987!")
